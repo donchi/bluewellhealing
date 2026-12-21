@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Insights • Bluewell Healing Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <style>
+    /* ---- ROOT & RESET ---- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f9fc;
+      color: #0a2a44;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; letter-spacing: -0.01em; }
+
+    :root {
+      --bluewell-blue: #0b4f8b;
+      --bluewell-deep: #063b67;
+      --bluewell-sky: #8fc9f0;
+      --bluewell-leaf: #3c9b4f;
+      --bluewell-leaf-dark: #2b7a3a;
+      --bluewell-sand: #f5f9fc;
+      --bluewell-glow: #cbe4f9;
+      --bluewell-gold: #c9a25e;
+      --shadow-sm: 0 8px 20px rgba(0, 30, 60, 0.05);
+      --shadow-md: 0 16px 40px rgba(0, 40, 80, 0.08);
+      --shadow-lg: 0 30px 60px rgba(0, 40, 80, 0.12);
+      --radius-md: 28px;
+      --radius-sm: 16px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---- NAVBAR ---- */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 32px; background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(143, 201, 240, 0.3);
+      position: sticky; top: 0; z-index: 999; flex-wrap: wrap; gap: 16px;
+    }
+
+    .nav-links a.active {
+      color: var(--bluewell-leaf); font-weight: 600; position: relative;
+    }
+    .nav-links a.active::after {
+      content: ''; position: absolute; bottom: -6px; left: 0;
+      width: 100%; height: 3px; background: var(--bluewell-leaf); border-radius: 3px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(145deg, var(--bluewell-blue), #1a6eb0);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 26px; box-shadow: 0 8px 18px rgba(11, 79, 139, 0.25);
+    }
+    .logo-text h1 {
+      font-size: 1.7rem; font-family: 'Playfair Display', serif; font-weight: 700;
+      color: var(--bluewell-deep); letter-spacing: -0.5px; line-height: 1.1;
+    }
+    .logo-text span {
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--bluewell-leaf); font-weight: 600; font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links { display: flex; gap: 2.2rem; font-weight: 500; color: #1e3b5c; align-items: center; }
+    .nav-links a { text-decoration: none; color: inherit; transition: 0.2s; font-size: 1rem; }
+    .nav-links a:hover { color: var(--bluewell-leaf); }
+
+    .login-btn {
+      background: var(--bluewell-blue); color: white !important;
+      padding: 10px 28px; border-radius: 50px; font-weight: 600; transition: 0.2s;
+      box-shadow: 0 6px 18px rgba(11, 79, 139, 0.25); border: none; cursor: pointer;
+      font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .login-btn:hover { background: var(--bluewell-deep); transform: translateY(-2px); }
+
+    /* ---- PAGE HERO ---- */
+    .page-hero {
+      padding: 70px 0 60px; text-align: center;
+      background: linear-gradient(180deg, #eaf3fc 0%, #f5f9fc 100%);
+      border-radius: 0 0 60px 60px; margin-bottom: 20px;
+    }
+    .page-hero h1 { font-size: 3.4rem; color: var(--bluewell-deep); margin-bottom: 16px; letter-spacing: -0.02em; }
+    .page-hero p { font-size: 1.2rem; color: #2b4d6e; max-width: 720px; margin: 0 auto; }
+    .page-hero .badge {
+      display: inline-block; background: rgba(60, 155, 79, 0.12);
+      color: var(--bluewell-leaf-dark); font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 1px; padding: 6px 20px; border-radius: 40px;
+      margin-bottom: 20px; border: 1px solid rgba(60, 155, 79, 0.25);
+    }
+
+    /* ---- FEATURED ARTICLE ---- */
+    .featured-section { margin: 40px 0 60px; }
+
+    .featured-card {
+      display: flex; flex-wrap: wrap; background: white;
+      border-radius: var(--radius-md); overflow: hidden;
+      box-shadow: var(--shadow-md); border: 1px solid rgba(143, 201, 240, 0.2);
+    }
+
+    .featured-image {
+      flex: 1 1 400px; min-height: 320px;
+      background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+    }
+
+    .featured-content {
+      flex: 1 1 400px; padding: 48px; display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .featured-label {
+      display: inline-block; background: rgba(60, 155, 79, 0.12);
+      color: var(--bluewell-leaf-dark); font-weight: 700; font-size: 0.75rem;
+      letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px;
+      border-radius: 40px; margin-bottom: 16px; width: fit-content;
+    }
+
+    .featured-content h2 {
+      font-size: 2.2rem; color: var(--bluewell-deep); margin-bottom: 16px; line-height: 1.25;
+    }
+    .featured-content p { color: #3f5f7c; font-size: 1rem; margin-bottom: 24px; }
+
+    .featured-meta {
+      display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: #7a9bb5; margin-bottom: 24px;
+    }
+    .featured-meta .dot { width: 4px; height: 4px; background: #b0d0e8; border-radius: 50%; }
+
+    .read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--bluewell-blue); font-weight: 600; text-decoration: none;
+      font-size: 0.95rem; transition: 0.2s; width: fit-content;
+    }
+    .read-more:hover { color: var(--bluewell-leaf); gap: 12px; }
+
+    /* ---- CATEGORY FILTER ---- */
+    .filter-section { margin: 40px 0 30px; text-align: center; }
+
+    .filter-buttons {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
+
+    .filter-btn {
+      background: white; border: 1.5px solid #d7e5f0; color: #3f5f7c;
+      padding: 8px 22px; border-radius: 40px; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .filter-btn:hover { border-color: var(--bluewell-leaf); color: var(--bluewell-leaf); }
+    .filter-btn.active {
+      background: var(--bluewell-blue); border-color: var(--bluewell-blue); color: white;
+    }
+
+    /* ---- BLOG GRID ---- */
+    .blog-section { margin: 30px 0 60px; }
+
+    .blog-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;
+    }
+
+    .blog-card {
+      background: white; border-radius: var(--radius-sm); overflow: hidden;
+      box-shadow: var(--shadow-sm); transition: 0.3s;
+      border: 1px solid rgba(143, 201, 240, 0.2);
+      display: flex; flex-direction: column;
+      opacity: 1; transform: scale(1);
+      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .blog-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+    .blog-card.hidden { display: none; }
+
+    .blog-image {
+      width: 100%; height: 200px; object-fit: cover;
+    }
+
+    .blog-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+
+    .blog-category {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--bluewell-leaf); font-weight: 700; margin-bottom: 10px;
+    }
+
+    .blog-body h3 { font-size: 1.3rem; color: var(--bluewell-deep); margin-bottom: 10px; line-height: 1.3; }
+    .blog-body p { color: #456e8f; font-size: 0.92rem; flex: 1; margin-bottom: 18px; }
+
+    .blog-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #eef4fa; padding-top: 16px; margin-top: auto;
+    }
+
+    .blog-footer .author-info { display: flex; align-items: center; gap: 8px; }
+    .blog-footer .author-avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--bluewell-glow);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--bluewell-blue); font-size: 0.7rem;
+    }
+    .blog-footer .author-name { font-size: 0.8rem; color: #3f5f7c; font-weight: 500; }
+    .blog-footer .read-time { font-size: 0.75rem; color: #9ab7cd; }
+
+    /* ---- NEWSLETTER ---- */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--bluewell-blue), #1a6eb0);
+      border-radius: var(--radius-md); padding: 60px 40px; text-align: center;
+      margin: 70px 0; color: white;
+    }
+
+    .newsletter-section h2 { font-size: 2.2rem; margin-bottom: 12px; color: white; }
+    .newsletter-section p { font-size: 1.05rem; max-width: 560px; margin: 0 auto 30px; opacity: 0.9; }
+
+    .newsletter-form {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 520px; margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1 1 260px; padding: 16px 22px; border-radius: 60px;
+      border: none; font-size: 0.95rem; outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .newsletter-form button {
+      background: var(--bluewell-leaf); color: white; border: none;
+      padding: 16px 36px; border-radius: 60px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; transition: 0.2s; white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--bluewell-leaf-dark); transform: translateY(-2px); }
+
+    /* ---- PAGINATION ---- */
+    .pagination {
+      display: flex; justify-content: center; gap: 8px; margin: 50px 0;
+    }
+    .page-num {
+      width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #d7e5f0;
+      background: white; color: #3f5f7c; font-weight: 600; cursor: pointer;
+      transition: 0.2s; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    }
+    .page-num:hover { border-color: var(--bluewell-blue); color: var(--bluewell-blue); }
+    .page-num.active { background: var(--bluewell-blue); border-color: var(--bluewell-blue); color: white; }
+
+    /* ---- MODAL LOGIN ---- */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 20, 40, 0.7);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .login-modal {
+      background: white; max-width: 440px; width: 100%; border-radius: 36px;
+      padding: 40px 32px; box-shadow: 0 50px 80px rgba(0, 20, 40, 0.3);
+      position: relative; animation: modalFade 0.25s ease;
+    }
+    @keyframes modalFade { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .login-modal h2 { font-size: 2rem; margin-bottom: 8px; color: var(--bluewell-deep); }
+    .login-modal p { color: #5d7f9c; margin-bottom: 28px; }
+    .close-modal {
+      position: absolute; top: 22px; right: 24px; background: none; border: none;
+      font-size: 1.8rem; color: #7a9bb5; cursor: pointer; transition: 0.2s;
+    }
+    .close-modal:hover { color: var(--bluewell-deep); }
+    .role-selector {
+      display: flex; gap: 8px; background: #f0f6fc; padding: 6px;
+      border-radius: 50px; margin-bottom: 28px;
+    }
+    .role-btn {
+      flex: 1; padding: 12px 0; border: none; background: transparent;
+      border-radius: 40px; font-weight: 600; color: #3d6585; cursor: pointer;
+      transition: 0.2s; font-size: 0.85rem;
+    }
+    .role-btn.active { background: white; color: var(--bluewell-deep); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+    .input-group { margin-bottom: 18px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #1e3b5c; }
+    .input-group input {
+      width: 100%; padding: 16px 18px; border-radius: 16px;
+      border: 1.5px solid #d7e5f0; font-size: 1rem; transition: 0.2s; background: #f9fcff;
+    }
+    .input-group input:focus { outline: none; border-color: var(--bluewell-blue); box-shadow: 0 0 0 4px rgba(11, 79, 139, 0.1); }
+    .login-submit {
+      width: 100%; background: var(--bluewell-blue); color: white; padding: 16px;
+      border: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+      cursor: pointer; margin-top: 12px; transition: 0.2s;
+    }
+    .login-submit:hover { background: var(--bluewell-deep); }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      background: #0a2a3f; color: #d3e7f5; padding: 60px 0 30px;
+      margin-top: 60px; border-top: 6px solid var(--bluewell-leaf);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer h4 {
+      color: white; font-family: 'Inter', sans-serif; font-weight: 600;
+      letter-spacing: 1px; font-size: 1rem; margin-bottom: 18px; text-transform: uppercase;
+    }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 10px; }
+    .footer a { color: #b0d0e8; text-decoration: none; transition: 0.2s; font-size: 0.95rem; }
+    .footer a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      color: #8db5d0; font-size: 0.9rem;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 780px) {
+      .navbar { padding: 16px 20px; }
+      .nav-links { gap: 1.2rem; font-size: 0.9rem; }
+      .page-hero h1 { font-size: 2.6rem; }
+      .featured-content { padding: 32px; }
+      .featured-content h2 { font-size: 1.7rem; }
+      .newsletter-section { padding: 40px 24px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.login-btn) { display: none; }
+      .login-btn { padding: 8px 18px; }
+      .page-hero h1 { font-size: 2rem; }
+      .section-header h2 { font-size: 2rem; }
+      .featured-content h2 { font-size: 1.5rem; }
+      .newsletter-section h2 { font-size: 1.7rem; }
+      .newsletter-form button { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <div class="logo-text">
+        <h1>Bluewell</h1>
+        <span>Healing Center</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="healing.html">Healing</a>
+      <a href="wellness.html">Wellness</a>
+      <a href="meetup.html">Meetups</a>
+      <a href="blog.html" class="active">Blog</a>
+      <button class="login-btn" id="openLoginBtn"><i class="fas fa-user-circle"></i> Login</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge"><i class="fas fa-pen-fancy" style="margin-right: 8px;"></i> BLOG & INSIGHTS</span>
+      <h1>Stories for the Healing Journey</h1>
+      <p>Explore articles, personal stories, and practical guidance on holistic wellness, emotional healing, nutrition, and spiritual growth.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- FEATURED ARTICLE -->
+    <section class="featured-section">
+      <div class="featured-card">
+        <div class="featured-image"></div>
+        <div class="featured-content">
+          <span class="featured-label">Featured Article</span>
+          <h2>The Art of Letting Go: A Guide to Emotional Freedom</h2>
+          <p>Holding onto anger and resentment is like drinking poison and expecting the other person to suffer. In this deep dive, we explore the psychology and spiritual practice of releasing what no longer serves you.</p>
+          <div class="featured-meta">
+            <span><i class="fas fa-user" style="margin-right: 4px;"></i> Sarah M.</span>
+            <span class="dot"></span>
+            <span><i class="fas fa-calendar" style="margin-right: 4px;"></i> March 12, 2026</span>
+            <span class="dot"></span>
+            <span>8 min read</span>
+          </div>
+          <a href="#" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER -->
+    <section class="filter-section">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-category="all">All Posts</button>
+        <button class="filter-btn" data-category="mind">Mind Healing</button>
+        <button class="filter-btn" data-category="nutrition">Nutrition</button>
+        <button class="filter-btn" data-category="energy">Energy Healing</button>
+        <button class="filter-btn" data-category="community">Community</button>
+        <button class="filter-btn" data-category="stories">Personal Stories</button>
+      </div>
+    </section>
+
+    <!-- BLOG GRID -->
+    <section class="blog-section">
+      <div class="blog-grid" id="blogGrid">
+
+        <!-- Post 1: Mind Healing -->
+        <article class="blog-card" data-category="mind">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" alt="Meditation">
+          <div class="blog-body">
+            <span class="blog-category">Mind Healing</span>
+            <h3>5 Simple Meditation Practices for Beginners</h3>
+            <p>Start your mindfulness journey with these gentle, accessible practices that require just 5 minutes a day.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">TN</div>
+                <span class="author-name">Thabo N.</span>
+              </div>
+              <span class="read-time">5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2: Nutrition -->
+        <article class="blog-card" data-category="nutrition">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=800&auto=format&fit=crop" alt="Healthy food">
+          <div class="blog-body">
+            <span class="blog-category">Nutrition</span>
+            <h3>Eating for Mental Clarity: Foods That Support Brain Health</h3>
+            <p>Discover how anti-inflammatory foods, omega-3s, and gut-friendly meals can transform your mood and focus.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">LS</div>
+                <span class="author-name">Lerato S.</span>
+              </div>
+              <span class="read-time">7 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3: Energy Healing -->
+        <article class="blog-card" data-category="energy">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop" alt="Energy healing">
+          <div class="blog-body">
+            <span class="blog-category">Energy Healing</span>
+            <h3>Understanding Energy Healing: What Science Says</h3>
+            <p>A balanced look at biofield therapies, the placebo effect, and how energy healing complements conventional care.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">JD</div>
+                <span class="author-name">James D.</span>
+              </div>
+              <span class="read-time">6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 4: Community -->
+        <article class="blog-card" data-category="community">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=800&auto=format&fit=crop" alt="Community">
+          <div class="blog-body">
+            <span class="blog-category">Community</span>
+            <h3>Why Healing in Community Matters More Than You Think</h3>
+            <p>Research shows that social connection is one of the strongest predictors of recovery. Here's why you shouldn't heal alone.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">AM</div>
+                <span class="author-name">Amara M.</span>
+              </div>
+              <span class="read-time">4 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 5: Personal Stories -->
+        <article class="blog-card" data-category="stories">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop" alt="Journaling">
+          <div class="blog-body">
+            <span class="blog-category">Personal Stories</span>
+            <h3>My Journey Through Grief: Finding Light After Loss</h3>
+            <p>A candid, heartfelt account of navigating loss and discovering that healing doesn't mean forgetting.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">PR</div>
+                <span class="author-name">Priya R.</span>
+              </div>
+              <span class="read-time">9 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 6: Mind Healing -->
+        <article class="blog-card" data-category="mind">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=800&auto=format&fit=crop" alt="Yoga">
+          <div class="blog-body">
+            <span class="blog-category">Mind Healing</span>
+            <h3>The Mind-Body Connection: How Emotions Live in the Body</h3>
+            <p>Learn how unprocessed emotions can manifest as physical tension and how somatic practices can help release them.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">SM</div>
+                <span class="author-name">Sarah M.</span>
+              </div>
+              <span class="read-time">6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 7: Nutrition -->
+        <article class="blog-card" data-category="nutrition">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Salad bowl">
+          <div class="blog-body">
+            <span class="blog-category">Nutrition</span>
+            <h3>A Sample Anti-Inflammatory Meal Plan for Beginners</h3>
+            <p>A full day of nourishing meals designed to reduce inflammation, stabilize energy, and support mental clarity.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">LS</div>
+                <span class="author-name">Lerato S.</span>
+              </div>
+              <span class="read-time">8 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 8: Energy Healing -->
+        <article class="blog-card" data-category="energy">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=800&auto=format&fit=crop" alt="Healing hands">
+          <div class="blog-body">
+            <span class="blog-category">Energy Healing</span>
+            <h3>What to Expect in Your First Energy Healing Session</h3>
+            <p>A step-by-step walkthrough of what happens before, during, and after a 30-minute energy healing session.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">JD</div>
+                <span class="author-name">James D.</span>
+              </div>
+              <span class="read-time">5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 9: Personal Stories -->
+        <article class="blog-card" data-category="stories">
+          <img class="blog-image" src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?q=80&w=800&auto=format&fit=crop" alt="Sunrise">
+          <div class="blog-body">
+            <span class="blog-category">Personal Stories</span>
+            <h3>From Burnout to Balance: A Healer's Story</h3>
+            <p>One of our healers shares their personal journey from chronic stress and burnout to sustainable wellness.</p>
+            <div class="blog-footer">
+              <div class="author-info">
+                <div class="author-avatar">NK</div>
+                <span class="author-name">Naledi K.</span>
+              </div>
+              <span class="read-time">7 min read</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-num active">1</button>
+        <button class="page-num">2</button>
+        <button class="page-num">3</button>
+        <button class="page-num"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section">
+      <h2>Stay Inspired</h2>
+      <p>Get weekly insights on holistic wellness, emotional healing, and nourishing recipes delivered to your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 20px;">
+            <div class="logo-icon" style="background: linear-gradient(145deg, #1a6eb0, #0b4f8b);"><i class="fas fa-leaf"></i></div>
+            <div class="logo-text">
+              <h1 style="color: white; font-size: 1.4rem;">Bluewell</h1>
+              <span style="color: #9ccf9f;">Healing Center</span>
+            </div>
+          </div>
+          <p style="color: #b0d0e8; max-width: 220px;">Wholeness • Wellness • Healing</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="healing.html">Healing</a></li>
+            <li><a href="wellness.html">Wellness</a></li>
+            <li><a href="meetup.html">Meetups & Groups</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Energy Healing</a></li>
+            <li><a href="#">Herbal Healing</a></li>
+            <li><a href="#">Meditation & Mind</a></li>
+            <li><a href="#">Yoga & Body</a></li>
+            <li><a href="#">Community Groups</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+          <p style="color: #8db5d0; font-size: 0.8rem; margin-top: 24px;">Educational and complementary wellness services. Not a substitute for professional medical care.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bluewell Healing Center</span>
+        <span><i class="fas fa-heart" style="color: #9ccf9f;"></i> Wholeness for every being</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="login-modal">
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+      <h2>Welcome back</h2>
+      <p>Sign in to your Bluewell account</p>
+
+      <div class="role-selector">
+        <button class="role-btn active" data-role="customer">Customer</button>
+        <button class="role-btn" data-role="healer">Healer</button>
+        <button class="role-btn" data-role="admin">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="login-submit">Sign in as <span id="roleLabel">Customer</span></button>
+      </form>
+      <p style="text-align: center; font-size: 0.8rem; margin-top: 22px; color: #8aa9c2;">Demo: any email & password works</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- LOGIN MODAL ----
+      const loginModal = document.getElementById('loginModal');
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const loginForm = document.getElementById('loginForm');
+      const roleBtns = document.querySelectorAll('.role-btn');
+      const roleLabel = document.getElementById('roleLabel');
+
+      let currentRole = 'customer';
+
+      function openModal() { loginModal.classList.add('active'); }
+      function closeModal() { loginModal.classList.remove('active'); }
+
+      openLoginBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal) closeModal();
+      });
+
+      roleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          roleBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentRole = btn.dataset.role;
+          roleLabel.textContent = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
+        });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        if (!email || !password) {
+          alert('Please enter email and password.');
+          return;
+        }
+
+        const roleNames = {
+          customer: 'Customer Panel',
+          healer: 'Healer Panel',
+          admin: 'Admin Panel'
+        };
+        const roleMessages = {
+          customer: 'Welcome! Here you can manage your healing sessions, book meetups, and access your wellness resources.',
+          healer: 'Welcome, Healer. Here you can view your schedule, manage clients, and share healing content.',
+          admin: 'Welcome, Admin. Manage users, healers, content, and platform settings from here.'
+        };
+
+        alert(`Logged in as ${roleNames[currentRole]}\n\n${roleMessages[currentRole]}`);
+        closeModal();
+        loginForm.reset();
+      });
+
+      // ---- CATEGORY FILTER ----
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const blogCards = document.querySelectorAll('.blog-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Update active button
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const category = btn.dataset.category;
+
+          blogCards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ---- NEWSLETTER FORM ----
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterEmail = document.getElementById('newsletterEmail');
+
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterEmail.value.trim();
+        if (!email) return;
+
+        alert(`Thank you for subscribing! We've sent a confirmation to ${email}.`);
+        newsletterForm.reset();
+      });
+
+      // ---- PAGINATION (visual only) ----
+      const pageNums = document.querySelectorAll('.page-num');
+      pageNums.forEach(num => {
+        num.addEventListener('click', () => {
+          if (!num.querySelector('i')) {
+            pageNums.forEach(n => n.classList.remove('active'));
+            num.classList.add('active');
+          }
+        });
+      });
+
+      // Prevent placeholder links
+      document.querySelectorAll('a[href="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (!link.id || link.id !== 'openLoginBtn') {
+            e.preventDefault();
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

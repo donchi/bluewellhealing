@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healing Sessions • Bluewell Healing Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+  <style>
+    /* ---- ROOT & RESET ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f9fc;
+      color: #0a2a44;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    :root {
+      --bluewell-blue: #0b4f8b;
+      --bluewell-deep: #063b67;
+      --bluewell-sky: #8fc9f0;
+      --bluewell-leaf: #3c9b4f;
+      --bluewell-leaf-dark: #2b7a3a;
+      --bluewell-sand: #f5f9fc;
+      --bluewell-glow: #cbe4f9;
+      --bluewell-gold: #c9a25e;
+      --shadow-sm: 0 8px 20px rgba(0, 30, 60, 0.05);
+      --shadow-md: 0 16px 40px rgba(0, 40, 80, 0.08);
+      --shadow-lg: 0 30px 60px rgba(0, 40, 80, 0.12);
+      --radius-md: 28px;
+      --radius-sm: 16px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- NAVBAR (identical to home) ---- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 32px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(143, 201, 240, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links a.active {
+    color: var(--bluewell-leaf);
+    font-weight: 600;
+    position: relative;
+  }
+
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--bluewell-leaf);
+    border-radius: 3px;
+  }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(145deg, var(--bluewell-blue), #1a6eb0);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 26px;
+      box-shadow: 0 8px 18px rgba(11, 79, 139, 0.25);
+    }
+
+    .logo-text h1 {
+      font-size: 1.7rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--bluewell-deep);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bluewell-leaf);
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      color: #1e3b5c;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--bluewell-leaf);
+    }
+
+    .login-btn {
+      background: var(--bluewell-blue);
+      color: white !important;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.2s;
+      box-shadow: 0 6px 18px rgba(11, 79, 139, 0.25);
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .login-btn:hover {
+      background: var(--bluewell-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ---- HERO (smaller for healing page) ---- */
+    .page-hero {
+      padding: 60px 0 40px;
+      text-align: center;
+      background: linear-gradient(180deg, #eaf3fc 0%, #f5f9fc 100%);
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 40px;
+    }
+
+    .page-hero h1 {
+      font-size: 3.4rem;
+      color: var(--bluewell-deep);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero p {
+      font-size: 1.2rem;
+      color: #2b4d6e;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+
+    .page-hero .badge {
+      display: inline-block;
+      background: rgba(60, 155, 79, 0.12);
+      color: var(--bluewell-leaf-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 6px 20px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(60, 155, 79, 0.25);
+    }
+
+    /* ---- MAIN LAYOUT ---- */
+    .healing-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 40px 0 60px;
+    }
+
+    .healing-form-section {
+      flex: 1 1 600px;
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(143, 201, 240, 0.2);
+    }
+
+    .healing-info-section {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(143, 201, 240, 0.2);
+    }
+
+    .info-card h3 {
+      color: var(--bluewell-deep);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card h3 i {
+      color: var(--bluewell-leaf);
+    }
+
+    .info-card p {
+      color: #3f5f7c;
+      font-size: 0.95rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .info-card ul li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: #2b4d6e;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .info-card ul li i {
+      color: var(--bluewell-leaf);
+      margin-top: 4px;
+    }
+
+    /* ---- FORM STYLES ---- */
+    .form-step-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--bluewell-deep);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #e6f0f9;
+      padding-bottom: 10px;
+    }
+
+    .form-step-title span {
+      background: var(--bluewell-blue);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .input-row .input-group {
+      flex: 1 1 200px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1e3b5c;
+    }
+
+    .input-group label .required {
+      color: #d9534f;
+      margin-left: 4px;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #d7e5f0;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #f9fcff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: var(--bluewell-blue);
+      box-shadow: 0 0 0 4px rgba(11, 79, 139, 0.1);
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .input-group .hint {
+      font-size: 0.8rem;
+      color: #5d7f9c;
+      margin-top: 6px;
+    }
+
+    .recommendation-box {
+      background: #eef7ee;
+      border-left: 4px solid var(--bluewell-leaf);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+      color: #1a5a28;
+      display: none;
+    }
+
+    .recommendation-box.show {
+      display: block;
+    }
+
+    .recommendation-box strong {
+      color: #0d3b17;
+    }
+
+    .submit-btn {
+      background: var(--bluewell-blue);
+      color: white;
+      border: none;
+      padding: 18px 40px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 14px 28px rgba(11, 79, 139, 0.3);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: var(--bluewell-deep);
+      transform: translateY(-3px);
+    }
+
+    /* ---- GUARANTEE BADGE ---- */
+    .guarantee-badge {
+      background: linear-gradient(135deg, #f0f9e8, #dff0d8);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 30px 0;
+      border: 1px solid #c3e0b0;
+    }
+
+    .guarantee-badge i {
+      font-size: 2.8rem;
+      color: var(--bluewell-leaf);
+    }
+
+    .guarantee-badge h4 {
+      font-size: 1.2rem;
+      color: #1e4a2a;
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .guarantee-badge p {
+      font-size: 0.9rem;
+      color: #2d5a3a;
+    }
+
+    /* ---- VIDEO & TESTIMONIAL SECTION ---- */
+    .video-section {
+      margin: 80px 0 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2.6rem;
+      color: var(--bluewell-deep);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: #3f5f7c;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-card .video-content {
+      padding: 20px;
+    }
+
+    .video-card h4 {
+      font-size: 1.2rem;
+      color: var(--bluewell-deep);
+      margin-bottom: 6px;
+    }
+
+    .video-card p {
+      font-size: 0.9rem;
+      color: #5d7f9c;
+    }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonial-section {
+      margin: 70px 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--bluewell-leaf);
+      transition: 0.3s;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .testimonial-card .stars {
+      color: #f5b342;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-card blockquote {
+      font-style: italic;
+      color: #1e3b5c;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-card .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-card .author .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bluewell-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--bluewell-blue);
+      font-size: 1.1rem;
+    }
+
+    .testimonial-card .author .info h5 {
+      font-size: 0.95rem;
+      color: var(--bluewell-deep);
+      font-weight: 600;
+    }
+
+    .testimonial-card .author .info p {
+      font-size: 0.8rem;
+      color: #7a9bb5;
+    }
+
+    /* ---- MODAL LOGIN (reused) ---- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 20, 40, 0.7);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .login-modal {
+      background: white;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 36px;
+      padding: 40px 32px;
+      box-shadow: 0 50px 80px rgba(0, 20, 40, 0.3);
+      position: relative;
+      animation: modalFade 0.25s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-modal h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--bluewell-deep);
+    }
+
+    .login-modal p {
+      color: #5d7f9c;
+      margin-bottom: 28px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #7a9bb5;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .close-modal:hover {
+      color: var(--bluewell-deep);
+    }
+
+    .role-selector {
+      display: flex;
+      gap: 8px;
+      background: #f0f6fc;
+      padding: 6px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: transparent;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #3d6585;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .role-btn.active {
+      background: white;
+      color: var(--bluewell-deep);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #d7e5f0;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #f9fcff;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--bluewell-blue);
+      box-shadow: 0 0 0 4px rgba(11, 79, 139, 0.1);
+    }
+
+    .login-submit {
+      width: 100%;
+      background: var(--bluewell-blue);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    .login-submit:hover {
+      background: var(--bluewell-deep);
+    }
+
+    /* ---- FOOTER (reused) ---- */
+    .footer {
+      background: #0a2a3f;
+      color: #d3e7f5;
+      padding: 60px 0 30px;
+      margin-top: 60px;
+      border-top: 6px solid var(--bluewell-leaf);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer h4 {
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer li {
+      margin-bottom: 10px;
+    }
+
+    .footer a {
+      color: #b0d0e8;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #8db5d0;
+      font-size: 0.9rem;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 780px) {
+      .navbar {
+        padding: 16px 20px;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.9rem;
+      }
+      .page-hero h1 {
+        font-size: 2.6rem;
+      }
+      .healing-form-section {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.login-btn) {
+        display: none;
+      }
+      .login-btn {
+        padding: 8px 18px;
+      }
+      .page-hero h1 {
+        font-size: 2rem;
+      }
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      .guarantee-badge {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <div class="logo-text">
+        <h1>Bluewell</h1>
+        <span>Healing Center</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="healing.html" class="active">Healing</a>
+      <a href="wellness.html">Wellness</a>
+      <a href="meetup.html">Meetups</a>
+      <a href="#">Meditations</a>
+      <a href="#">Fitness</a>
+      <a href="#">Podcast</a>
+      <button class="login-btn" id="openLoginBtn"><i class="fas fa-user-circle"></i> Login</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" style="padding-bottom: 0px;">
+    <div class="container">
+      <span class="badge"><i class="fas fa-hand-holding-heart" style="margin-right: 8px;"></i> ENERGY HEALING SESSIONS</span>
+      <h1>Restore Your Energy.<br>Reclaim Your Health.</h1>
+      <p>Bluewell's energy healing sessions are designed to complement your body's natural healing abilities. Each session is 30 minutes, and we tailor the frequency and duration to your specific needs.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT: FORM + INFO -->
+  <main class="container">
+    <div class="healing-main" >
+      <!-- LEFT: REQUEST FORM -->
+      <div class="healing-form-section">
+        <h2 style="font-size: 2rem; margin-bottom: 8px; color: var(--bluewell-deep);">Request a Healing</h2>
+        <p style="color: #5d7f9c; margin-bottom: 32px;">Fill in the details below and our team will reach out to schedule your sessions. All information is kept confidential.</p>
+
+        <form id="healingRequestForm">
+          <!-- STEP 1: CUSTOMER INFO -->
+          <div class="form-step-title"><span>1</span> Customer Information</div>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" id="customerName" placeholder="e.g. Jane Doe" required>
+            </div>
+            <div class="input-group">
+              <label>Email Address <span class="required">*</span></label>
+              <input type="email" id="customerEmail" placeholder="jane@example.com" required>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label>Phone Number <span class="required">*</span></label>
+              <input type="tel" id="customerPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="input-group">
+              <label>Location / City <span class="required">*</span></label>
+              <input type="text" id="customerLocation" placeholder="City, Country" required>
+            </div>
+          </div>
+
+          <!-- STEP 2: ISSUE INFO -->
+          <div class="form-step-title" style="margin-top: 30px;"><span>2</span> Issue Information</div>
+
+          <div class="input-group">
+            <label>Primary Issue / Condition <span class="required">*</span></label>
+            <select id="issueSelect" required>
+              <option value="" disabled selected>Select an issue...</option>
+              <option value="Stroke">Stroke</option>
+              <option value="Leukemia">Leukemia</option>
+              <option value="Arthritis">Arthritis</option>
+              <option value="Depression">Depression</option>
+              <option value="Addiction">Addiction</option>
+              <option value="Others">Others (please specify)</option>
+            </select>
+            <div class="hint">If your condition is not listed, choose "Others" and describe it below.</div>
+          </div>
+
+          <!-- Custom issue input (hidden by default) -->
+          <div class="input-group" id="customIssueGroup" style="display: none;">
+            <label>Please specify your issue <span class="required">*</span></label>
+            <input type="text" id="customIssue" placeholder="Describe your condition">
+          </div>
+
+          <div class="input-group">
+            <label>Describe Your Issue <span class="required">*</span></label>
+            <textarea id="issueDescription" placeholder="Tell us more about what you're experiencing, how long it has been going on, and any relevant medical history." required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>Number of Sessions Requested</label>
+            <input type="number" id="sessionCount" min="1" max="52" value="3" placeholder="e.g. 3">
+            <div class="hint">Enter the number of sessions you'd like to start with. Our recommendation will appear based on your issue.</div>
+          </div>
+
+          <!-- Recommendation box -->
+          <div class="recommendation-box" id="recommendationBox">
+            <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+            <strong>Recommended:</strong> <span id="recommendationText">2–3 sessions per week.</span>
+            <br><span style="font-size: 0.85rem; display: block; margin-top: 4px;" id="recommendationDetail">Based on your condition, we typically suggest a 3-month plan with 3 sessions per week.</span>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Healing Request
+          </button>
+          <p style="text-align: center; font-size: 0.8rem; color: #8aa9c2; margin-top: 16px;">By submitting, you agree to our Terms of Service and Privacy Policy.</p>
+        </form>
+      </div>
+
+      <!-- RIGHT: INFO SIDEBAR -->
+      <div class="healing-info-section">
+        <!-- Session Info Card -->
+        <div class="info-card">
+          <h3><i class="fas fa-clock"></i> Session Details</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Each session is <strong>30 minutes</strong></li>
+            <li><i class="fas fa-check-circle"></i> Sessions available in-person or remotely</li>
+            <li><i class="fas fa-check-circle"></i> Flexible scheduling (weekdays & weekends)</li>
+            <li><i class="fas fa-check-circle"></i> Initial consultation is free</li>
+          </ul>
+        </div>
+
+        <!-- Condition Recommendations -->
+        <div class="info-card">
+          <h3><i class="fas fa-notes-medical"></i> Condition Guidance</h3>
+          <p style="margin-bottom: 12px;">Session frequency varies by condition:</p>
+          <ul>
+            <li><i class="fas fa-heartbeat"></i> <strong>Stroke:</strong> 3 sessions/week for 3 months</li>
+            <li><i class="fas fa-droplet"></i> <strong>Leukemia:</strong> 2–3 sessions/week for 4 months</li>
+            <li><i class="fas fa-bone"></i> <strong>Arthritis:</strong> 2 sessions/week for 8 weeks</li>
+            <li><i class="fas fa-brain"></i> <strong>Depression:</strong> 2 sessions/week for 6 weeks</li>
+            <li><i class="fas fa-ban"></i> <strong>Addiction:</strong> 3 sessions/week for 3 months</li>
+            <li><i class="fas fa-question-circle"></i> <strong>Others:</strong> Custom plan after consultation</li>
+          </ul>
+        </div>
+
+        <!-- Quick Contact -->
+        <div class="info-card" style="background: linear-gradient(135deg, #e6f0f9, #d4e8f5);">
+          <h3><i class="fas fa-phone-alt"></i> Need Help?</h3>
+          <p>Call us at <strong>+1 (800) 555-BLUE</strong> or email <strong>healing@bluewell.com</strong>. We're here to guide you.</p>
+        </div>
+
+         <!-- Money-back guarantee -->
+          <div class="guarantee-badge">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <h4>30-Day Money-Back Guarantee</h4>
+              <p>If you don't feel a positive shift within your first 30 days, we'll refund your investment. Subject to our <a href="#" style="color: var(--bluewell-leaf-dark); font-weight: 600; text-decoration: underline;">refund policy</a>.</p>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- VIDEO & TESTIMONIALS SECTION -->
+    <section class="video-section">
+      <div class="section-header">
+        <h2>See the Healing Process</h2>
+        <p>Watch these short videos to understand what to expect during your energy healing sessions.</p>
+      </div>
+      <div class="video-grid">
+        <!-- Video 1 -->
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/1vx8iUvfyCY" title="What is Energy Healing?" allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <h4>What is Energy Healing?</h4>
+            <p>A brief introduction to biofield therapy and how it works.</p>
+          </div>
+        </div>
+        <!-- Video 2 -->
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/8U6s8w0pX4Y" title="A Typical Session" allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <h4>A Typical Session</h4>
+            <p>Walk through a 30-minute energy healing session from start to finish.</p>
+          </div>
+        </div>
+        <!-- Video 3 -->
+        <div class="video-card">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/5vHjK6l9LzA" title="Healing Stories" allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <h4>Healing Stories</h4>
+            <p>Hear from clients who have experienced transformation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section">
+      <div class="section-header">
+        <h2>What Our Clients Say</h2>
+        <p>Real stories from people who have walked the healing path with Bluewell.</p>
+      </div>
+      <div class="testimonial-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <blockquote>"After my stroke, I felt hopeless. The energy healing sessions at Bluewell gave me back my sense of hope and, gradually, my mobility. The team truly cares."</blockquote>
+          <div class="author">
+            <div class="avatar">JD</div>
+            <div class="info">
+              <h5>James D.</h5>
+              <p>Stroke Recovery • 3 months</p>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <blockquote>"I was skeptical at first, but the combination of energy healing and meditation helped me manage my arthritis pain better than I expected. I'm grateful."</blockquote>
+          <div class="author">
+            <div class="avatar">SM</div>
+            <div class="info">
+              <h5>Sarah M.</h5>
+              <p>Arthritis Management • 8 weeks</p>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <blockquote>"The sessions helped me through a very dark period of depression. The healers are compassionate and professional. It's made a real difference."</blockquote>
+          <div class="author">
+            <div class="avatar">RK</div>
+            <div class="info">
+              <h5>Robert K.</h5>
+              <p>Depression Support • 6 weeks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 20px;">
+            <div class="logo-icon" style="background: linear-gradient(145deg, #1a6eb0, #0b4f8b);"><i class="fas fa-leaf"></i></div>
+            <div class="logo-text">
+              <h1 style="color: white; font-size: 1.4rem;">Bluewell</h1>
+              <span style="color: #9ccf9f;">Healing Center</span>
+            </div>
+          </div>
+          <p style="color: #b0d0e8; max-width: 220px;">Wholeness • Wellness • Healing</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Healing</a></li>
+            <li><a href="#">Wellness</a></li>
+            <li><a href="#">Meetups & Groups</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Energy Healing</a></li>
+            <li><a href="#">Herbal Healing</a></li>
+            <li><a href="#">Meditation & Mind</a></li>
+            <li><a href="#">Yoga & Body</a></li>
+            <li><a href="#">Community Groups</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+          <p style="color: #8db5d0; font-size: 0.8rem; margin-top: 24px;">Educational and complementary wellness services. Not a substitute for professional medical care.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bluewell Healing Center</span>
+        <span><i class="fas fa-heart" style="color: #9ccf9f;"></i> Wholeness for every being</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL (reused) -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="login-modal">
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+      <h2>Welcome back</h2>
+      <p>Sign in to your Bluewell account</p>
+
+      <div class="role-selector">
+        <button class="role-btn active" data-role="customer">Customer</button>
+        <button class="role-btn" data-role="healer">Healer</button>
+        <button class="role-btn" data-role="admin">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="login-submit">Sign in as <span id="roleLabel">Customer</span></button>
+      </form>
+      <p style="text-align: center; font-size: 0.8rem; margin-top: 22px; color: #8aa9c2;">Demo: any email & password works</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- LOGIN MODAL (reused logic) ----
+      const loginModal = document.getElementById('loginModal');
+      const openLoginBtn = document.getElementById('openLoginBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const loginForm = document.getElementById('loginForm');
+      const roleBtns = document.querySelectorAll('.role-btn');
+      const roleLabel = document.getElementById('roleLabel');
+
+      let currentRole = 'customer';
+
+      function openModal() {
+        loginModal.classList.add('active');
+      }
+      function closeModal() {
+        loginModal.classList.remove('active');
+      }
+
+      openLoginBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal) closeModal();
+      });
+
+      roleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          roleBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentRole = btn.dataset.role;
+          roleLabel.textContent = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
+        });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        if (!email || !password) {
+          alert('Please enter email and password.');
+          return;
+        }
+
+        const roleNames = {
+          customer: 'Customer Panel',
+          healer: 'Healer Panel',
+          admin: 'Admin Panel'
+        };
+        const roleMessages = {
+          customer: 'Welcome! Here you can manage your healing sessions, book meetups, and access your wellness resources.',
+          healer: 'Welcome, Healer. Here you can view your schedule, manage clients, and share healing content.',
+          admin: 'Welcome, Admin. Manage users, healers, content, and platform settings from here.'
+        };
+
+        // You can redirect to a dashboard or show a panel.
+        // For this page, we'll just alert and close.
+        alert(`Logged in as ${roleNames[currentRole]}\n\n${roleMessages[currentRole]}`);
+        closeModal();
+        loginForm.reset();
+      });
+
+      // ---- HEALING REQUEST FORM LOGIC ----
+      const issueSelect = document.getElementById('issueSelect');
+      const customIssueGroup = document.getElementById('customIssueGroup');
+      const customIssueInput = document.getElementById('customIssue');
+      const recommendationBox = document.getElementById('recommendationBox');
+      const recommendationText = document.getElementById('recommendationText');
+      const recommendationDetail = document.getElementById('recommendationDetail');
+      const sessionCountInput = document.getElementById('sessionCount');
+
+      // Recommendation map
+      const recommendations = {
+        'Stroke': { text: '3 sessions per week', detail: 'For stroke recovery, we recommend at least 3 months of consistent sessions (3x/week).' },
+        'Leukemia': { text: '2–3 sessions per week', detail: 'For leukemia support, we suggest 4 months of sessions at 2–3 times per week.' },
+        'Arthritis': { text: '2 sessions per week', detail: 'For arthritis, an 8-week program with 2 sessions per week is typical.' },
+        'Depression': { text: '2 sessions per week', detail: 'For depression, we recommend 6 weeks of sessions at 2 times per week.' },
+        'Addiction': { text: '3 sessions per week', detail: 'For addiction recovery, a 3-month program with 3 sessions per week is advised.' },
+        'Others': { text: 'Custom plan', detail: 'After your initial consultation, we will tailor a session plan specifically for you.' }
+      };
+
+      function updateRecommendation() {
+        const selected = issueSelect.value;
+        if (selected && selected !== '') {
+          if (selected === 'Others') {
+            // Show custom input
+            customIssueGroup.style.display = 'block';
+            customIssueInput.required = true;
+          } else {
+            customIssueGroup.style.display = 'none';
+            customIssueInput.required = false;
+          }
+
+          const rec = recommendations[selected];
+          if (rec) {
+            recommendationText.textContent = rec.text;
+            recommendationDetail.textContent = rec.detail;
+            recommendationBox.classList.add('show');
+
+            // Set a suggested session count based on the recommendation
+            if (selected === 'Stroke') sessionCountInput.value = 12; // 3 per week for 1 month as default
+            else if (selected === 'Leukemia') sessionCountInput.value = 10;
+            else if (selected === 'Arthritis') sessionCountInput.value = 8;
+            else if (selected === 'Depression') sessionCountInput.value = 6;
+            else if (selected === 'Addiction') sessionCountInput.value = 12;
+            else sessionCountInput.value = 3;
+          }
+        } else {
+          recommendationBox.classList.remove('show');
+          customIssueGroup.style.display = 'none';
+          customIssueInput.required = false;
+        }
+      }
+
+      issueSelect.addEventListener('change', updateRecommendation);
+
+      // Form submission
+      const healingForm = document.getElementById('healingRequestForm');
+      healingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Gather data
+        const name = document.getElementById('customerName').value.trim();
+        const email = document.getElementById('customerEmail').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const location = document.getElementById('customerLocation').value.trim();
+        const issue = issueSelect.value;
+        const customIssue = customIssueInput.value.trim();
+        const description = document.getElementById('issueDescription').value.trim();
+        const sessions = sessionCountInput.value;
+
+        if (!name || !email || !phone || !location || !issue || !description) {
+          alert('Please fill in all required fields.');
+          return;
+        }
+
+        if (issue === 'Others' && !customIssue) {
+          alert('Please specify your issue.');
+          return;
+        }
+
+        // Simulate success
+        const issueDisplay = issue === 'Others' ? customIssue : issue;
+        alert(`Thank you, ${name}!\n\nYour healing request for "${issueDisplay}" has been received. We will contact you at ${email} or ${phone} within 24 hours to schedule your ${sessions} session(s).\n\nA confirmation has been sent to your email.`);
+
+        // Reset form
+        healingForm.reset();
+        customIssueGroup.style.display = 'none';
+        customIssueInput.required = false;
+        recommendationBox.classList.remove('show');
+      });
+
+      // Prevent placeholder links
+      document.querySelectorAll('a[href="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (!link.id || (link.id !== 'openLoginBtn')) {
+            e.preventDefault();
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
